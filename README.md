@@ -4,7 +4,7 @@
 
 [![npm](https://img.shields.io/badge/npm-%40jorgeserrano26%2Fhabbo--sdk-red)](https://www.npmjs.com/package/@jorgeserrano26/habbo-sdk)
 [![version](https://img.shields.io/badge/version-1.0.0--beta.1-yellow)](#versioning)
-[![Tests](https://img.shields.io/badge/tests-261%20passed-brightgreen)](#testing)
+[![Tests](https://img.shields.io/badge/tests-329%20passed-brightgreen)](#testing)
 [![Coverage](https://img.shields.io/badge/coverage-100%25-brightgreen)](#testing)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.x-blue)](https://www.typescriptlang.org)
 [![Node.js](https://img.shields.io/badge/Node.js-%3E%3D18-green)](https://nodejs.org)
@@ -70,6 +70,7 @@ The `HabboSDK` facade exposes everything, with a shared HTTP layer (retries, tim
 |----------|-------|---------------|------|
 | `sdk.habbo` | `HabboClient` | Modern Habbo Web API — users, profiles, friends, groups, rooms, badges, achievements, marketplace. | [Habbo API →](docs/habbo-api.md) |
 | `sdk.origins` | `HabboOriginsClient` | Habbo Origins API — player lookup, matches, fishing derby, and skills leaderboards. | [Origins API →](docs/origins-api.md) |
+| `sdk.wired` | `WiredVariablesClient` | Room Wired Variables API — variable values, batches, and variables profiles. Needs `wiredReadKey`/`wiredWriteKey`. | [Wired Variables →](docs/wired-variables.md) |
 | `sdk.gamedata` | `GameDataClient` | Habbo gamedata files — figuredata, furnidata, productdata, external variables/texts, client URLs, asset hashes. Raw XML or parsed objects. | [Gamedata →](docs/gamedata.md) |
 | — | `GameDataHashedClient` | Helper for loading **several** gamedata files efficiently: fetch the hash table once, then hit the CDN directly (no 307 redirects). | [Gamedata Hashes →](docs/gamedata-hashes.md) |
 

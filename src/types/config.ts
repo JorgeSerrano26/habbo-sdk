@@ -26,6 +26,10 @@ export interface HabboClientConfig {
   baseUrl?: string;
   /** API key sent as the `api_key` query param on endpoints that require it. */
   apiKey?: string;
+  /** Default `X-Wired-Read-Key` header for the Wired Variables API. */
+  wiredReadKey?: string;
+  /** Default `X-Wired-Write-Key` header for the Wired Variables API. */
+  wiredWriteKey?: string;
   /** Custom `fetch` implementation (defaults to the global `fetch`). */
   fetch?: FetchLike;
   /** Extra headers merged into every request. */

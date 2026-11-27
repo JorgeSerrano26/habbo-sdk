@@ -1,6 +1,6 @@
 ---
 name: habbo-sdk
-description: Use the @jorgeserrano26/habbo-sdk library to call the public Habbo & Habbo Origins Web API and Habbo gamedata files from JavaScript/TypeScript. Apply when writing or editing code that fetches Habbo users, profiles, friends, groups, rooms, badges, achievements, marketplace stats, Origins matches/derby/skills, or gamedata (figuredata, furnidata, productdata, external variables) — or whenever the @jorgeserrano26/habbo-sdk package appears in the project.
+description: Use the @jorgeserrano26/habbo-sdk library to call the public Habbo & Habbo Origins Web API, the room Wired Variables API, and Habbo gamedata files from JavaScript/TypeScript. Apply when writing or editing code that fetches Habbo users, profiles, friends, groups, rooms, badges, achievements, marketplace stats, Origins matches/derby/skills, room Wired variables/variables profiles, or gamedata (figuredata, furnidata, productdata, external variables) — or whenever the @jorgeserrano26/habbo-sdk package appears in the project.
 ---
 
 # Using @jorgeserrano26/habbo-sdk
@@ -32,6 +32,7 @@ suffix string (`{ hotel: 'com.br' }`).
 
 - `sdk.habbo` — modern Habbo Web API (users, profiles, friends, groups, rooms, badges, achievements, marketplace).
 - `sdk.origins` — Habbo Origins API (player lookup, matches, fishing derby, skills).
+- `sdk.wired` — room Wired Variables API (variable values, batches, variables profiles). Needs `wiredReadKey`/`wiredWriteKey`.
 - `sdk.gamedata` — gamedata files (XML / key=value), hashes, client URLs.
 - `GameDataHashedClient` — optional helper to load many gamedata files without a 307 redirect per file.
 
@@ -77,6 +78,34 @@ with exponential backoff are automatic and configurable via `config.retry`.
 `skillType` defaults to `SkillType.Fishing`. Derby endpoints need an `api_key`
 (set `apiKey` in config or pass `{ apiKey }` per call). List opts:
 `{ offset?, limit?, startTime?, endTime? }` (times `YYYY-MM-DD HH:mm:ss.SSS`).
+
+### `sdk.wired`
+Needs `X-Wired-Read-Key`/`X-Wired-Write-Key` — set `wiredReadKey`/`wiredWriteKey`
+in config or pass `{ readKey?, writeKey? }` per call. Every `value` is a signed
+64-bit integer as a **decimal string** (never a JSON number).
+
+| Call | Endpoint | Returns |
+|------|----------|---------|
+| `listRoomVariables(roomId)` | `GET .../rooms/{roomId}/variables` | `WiredRoomVariables` |
+| `getVariableValue(roomId, scope, name, targetKind, entityId)` | `GET .../variables/{scope}/{name}/{targetKind}/{entityId}` | `WiredVariable` |
+| `setVariableValue(...entityId, value)` | `PUT .../{targetKind}/{entityId}` | `WiredVariable` |
+| `updateVariableValue(...entityId, value)` | `PATCH .../{targetKind}/{entityId}` | `WiredVariable` |
+| `deleteVariableValue(...entityId)` | `DELETE .../{targetKind}/{entityId}` | `void` |
+| `listVariableValues(roomId, scope, name, targetKind, opts?)` | `GET .../variables/{scope}/{name}/{targetKind}` | `WiredPagedVariables` |
+| `countVariableValues(roomId, scope, name, targetKind)` | `GET .../{targetKind}/count` | `WiredCount` |
+| `bulkDeleteVariables(roomId, names)` | `POST .../variables/bulk-delete` | `void` |
+| `executeVariableBatch(roomId, scope, name, request)` | `POST .../{name}/batch` | `WiredBatchResults` ⚠️ needs both keys |
+| `getGlobalVariable(roomId, name)` / `updateGlobalVariable(roomId, name, value)` | `GET`/`PATCH .../variables/global/{name}` | `WiredVariable` |
+| `getUserVariablesProfileByName(roomId, opts)` | `GET .../variables_profile/user/users` | `WiredUserProfile` |
+| `getUserVariablesProfile/update.../delete...(roomId, targetKind, entityId, ...)` | `GET`/`PATCH`/`DELETE .../user/{targetKind}/{entityId}` | `WiredAnyUserProfile` / `void` |
+| `getFurniVariablesProfile/update...(roomId, targetKind, entityId, ...)` | `GET`/`PATCH .../furni/{targetKind}/{entityId}` | `WiredAnyFurniProfile` |
+| `getGlobalVariablesProfile(roomId)` / `updateGlobalVariablesProfile(roomId, patch)` | `GET`/`PATCH .../variables_profile/global` | `WiredGlobalProfile` |
+
+`scope`: `WiredScope`. `targetKind`: `WiredTargetKind` (value ops),
+`WiredUserTargetKind` (user profiles), `WiredFurniTargetKind` (furni
+profiles). Profile patches: `{ variables: { [name]: string | null } }`
+(`null` deletes); global profile patch can't delete. No `PUT`/`DELETE` in the
+global namespace.
 
 ### `sdk.gamedata`
 File methods take `(revision = 1, options?)`; revision `1` = current.
@@ -128,7 +157,8 @@ All extend `HabboApiError` (fields: `status`, `statusText`, `url`, `body`,
 `HabboForbiddenError` (403), `HabboNotFoundError` (404) + `UserNotFoundError`,
 `GroupNotFoundError`, `RoomNotFoundError`, `BadgeNotFoundError`,
 `AchievementNotFoundError`, `MatchNotFoundError`, `DerbyNotFoundError`,
-`PlayerNotFoundError`, `HabboRateLimitError` (429, `.retryAfterSeconds`),
+`PlayerNotFoundError`, `WiredVariableNotFoundError`,
+`WiredVariablesProfileNotFoundError`, `HabboRateLimitError` (429, `.retryAfterSeconds`),
 `HabboServerError` (5xx). Separately `HabboTimeoutError` (`.timeoutMs`, `.url`).
 
 ## Gotchas — check before writing code
@@ -141,3 +171,4 @@ All extend `HabboApiError` (fields: `status`, `statusText`, `url`, `body`,
 6. **Gamedata returns raw strings by default** — use `getParsed*` / `*Map` for objects.
 7. **Two ways to resolve gamedata hashes**: `GameDataClient` (server resolves via 307, automatic, one redirect per file) vs `GameDataHashedClient` (fetch `/gamedata/hashes` once, then direct — better for many files). The SDK never caches; caching hashes is the caller's job.
 8. **`ifNoneMatch`** on `getUserByName`/`getUserById`: a `304` resolves to `undefined`, not an error.
+9. **Wired Variables needs its own keys** — `wiredReadKey`/`wiredWriteKey`, separate from `apiKey`. Every `value` is a decimal string, never a number.

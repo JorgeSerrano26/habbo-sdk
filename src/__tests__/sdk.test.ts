@@ -3,6 +3,7 @@ import { GameDataClient } from '../clients/gamedata.js';
 import { GameDataHashedClient } from '../clients/gamedata-hashes.js';
 import { HabboClient } from '../clients/habbo.js';
 import { HabboOriginsClient } from '../clients/origins.js';
+import { WiredVariablesClient } from '../clients/wired-variables.js';
 import { HabboHotel } from '../enums/index.js';
 import { HttpClient } from '../http.js';
 import { HabboSDK } from '../sdk.js';
@@ -34,6 +35,9 @@ import {
   RoomNotFoundError,
   SkillType,
   UserNotFoundError,
+  WiredScope,
+  WiredVariableNotFoundError,
+  WiredVariablesProfileNotFoundError,
   parseFigureData,
   parseFurniData,
   parseProductData,
@@ -42,11 +46,12 @@ import {
 describe('HabboSDK', () => {
   const fetch = vi.fn();
 
-  it('exposes habbo, origins and gamedata clients', () => {
+  it('exposes habbo, origins, gamedata and wired clients', () => {
     const sdk = new HabboSDK({ hotel: HabboHotel.ES, fetch });
     expect(sdk.habbo).toBeInstanceOf(HabboClient);
     expect(sdk.origins).toBeInstanceOf(HabboOriginsClient);
     expect(sdk.gamedata).toBeInstanceOf(GameDataClient);
+    expect(sdk.wired).toBeInstanceOf(WiredVariablesClient);
   });
 
   it('exposes the shared HttpClient', () => {
@@ -59,6 +64,7 @@ describe('HabboSDK', () => {
     expect(sdk.habbo.http).toBe(sdk.http);
     expect(sdk.origins.http).toBe(sdk.http);
     expect(sdk.gamedata.http).toBe(sdk.http);
+    expect(sdk.wired.http).toBe(sdk.http);
   });
 
   it('exposes baseUrl from the underlying HttpClient', () => {
@@ -92,7 +98,7 @@ describe('index.ts public API surface', () => {
       GroupNotFoundError, RoomNotFoundError, BadgeNotFoundError,
       AchievementNotFoundError, MatchNotFoundError, DerbyNotFoundError,
       PlayerNotFoundError, HabboRateLimitError, HabboServerError,
-      HabboTimeoutError,
+      HabboTimeoutError, WiredVariableNotFoundError, WiredVariablesProfileNotFoundError,
     ]) {
       expect(typeof cls).toBe('function');
     }
@@ -114,6 +120,11 @@ describe('index.ts public API surface', () => {
     expect(mod.GameDataHashedClient).toBe(GameDataHashedClient);
   });
 
+  it('re-exports WiredVariablesClient', async () => {
+    const mod = await import('../index.js');
+    expect(mod.WiredVariablesClient).toBe(WiredVariablesClient);
+  });
+
   it('re-exports enums with the correct values', () => {
     expect(HabboHotel.ES).toBe('es');
     expect(SkillType.Fishing).toBe('FISHING');
@@ -126,5 +137,6 @@ describe('index.ts public API surface', () => {
     expect(FigurePartType.Hair).toBe('hr');
     expect(HttpMethod.POST).toBe('POST');
     expect(HabboResource.User).toBe('user');
+    expect(WiredScope.User).toBe('user');
   });
 });

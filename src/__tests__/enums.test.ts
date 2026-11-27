@@ -7,6 +7,12 @@ import {
   HabboResource,
   HttpMethod,
   SkillType,
+  WiredFurniTargetKind,
+  WiredOrderDirection,
+  WiredScope,
+  WiredTargetKind,
+  WiredUserTargetKind,
+  WiredVariableOrderBy,
 } from '../enums/index.js';
 
 describe('HabboHotel', () => {
@@ -42,6 +48,9 @@ describe('HttpMethod', () => {
   it('has the correct HTTP verb values', () => {
     expect(HttpMethod.GET).toBe('GET');
     expect(HttpMethod.POST).toBe('POST');
+    expect(HttpMethod.PUT).toBe('PUT');
+    expect(HttpMethod.PATCH).toBe('PATCH');
+    expect(HttpMethod.DELETE).toBe('DELETE');
   });
 });
 
@@ -86,5 +95,48 @@ describe('HabboResource', () => {
     expect(HabboResource.Match).toBe('match');
     expect(HabboResource.Derby).toBe('derby');
     expect(HabboResource.Player).toBe('player');
+    expect(HabboResource.WiredVariable).toBe('wired-variable');
+    expect(HabboResource.WiredVariablesProfile).toBe('wired-variables-profile');
+  });
+});
+
+describe('Wired Variables enums', () => {
+  it('WiredScope has the correct values', () => {
+    expect(WiredScope.User).toBe('user');
+    expect(WiredScope.Furni).toBe('furni');
+  });
+
+  it('WiredTargetKind has the correct values', () => {
+    expect(WiredTargetKind.Users).toBe('users');
+    expect(WiredTargetKind.Pets).toBe('pets');
+    expect(WiredTargetKind.Bots).toBe('bots');
+    expect(WiredTargetKind.Furni).toBe('furni');
+    expect(WiredTargetKind.FurniBc).toBe('furni-bc');
+    expect(WiredTargetKind.WallItems).toBe('wall-items');
+    expect(WiredTargetKind.WallItemsBc).toBe('wall-items-bc');
+  });
+
+  it('WiredUserTargetKind has the correct values', () => {
+    expect(WiredUserTargetKind.Users).toBe('users');
+    expect(WiredUserTargetKind.Pets).toBe('pets');
+    expect(WiredUserTargetKind.Bots).toBe('bots');
+  });
+
+  it('WiredFurniTargetKind has the correct values', () => {
+    expect(WiredFurniTargetKind.Furni).toBe('furni');
+    expect(WiredFurniTargetKind.FurniBc).toBe('furni-bc');
+    expect(WiredFurniTargetKind.WallItems).toBe('wall-items');
+    expect(WiredFurniTargetKind.WallItemsBc).toBe('wall-items-bc');
+  });
+
+  it('WiredVariableOrderBy has the correct values', () => {
+    expect(WiredVariableOrderBy.Value).toBe('value');
+    expect(WiredVariableOrderBy.CreationTime).toBe('creation_time');
+    expect(WiredVariableOrderBy.UpdateTime).toBe('update_time');
+  });
+
+  it('WiredOrderDirection has the correct values', () => {
+    expect(WiredOrderDirection.Asc).toBe('asc');
+    expect(WiredOrderDirection.Desc).toBe('desc');
   });
 });

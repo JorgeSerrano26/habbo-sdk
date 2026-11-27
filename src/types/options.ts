@@ -2,6 +2,8 @@
  * Per-request option types accepted by the client methods.
  */
 
+import type { WiredOrderDirection, WiredVariableOrderBy } from '../enums/index.js';
+
 /** Per-request options that can be passed to any endpoint method. */
 export interface RequestOptions {
   /** An `AbortSignal` to cancel the request. */
@@ -44,4 +46,32 @@ export interface ApiKeyOptions extends RequestOptions {
 export interface SkillsLeaderboardOptions extends RequestOptions {
   /** Page number to retrieve. */
   page?: number;
+}
+
+/** Options carrying optional per-request Wired Variables API key overrides. */
+export interface WiredKeyOptions extends RequestOptions {
+  /** Override the configured `X-Wired-Read-Key` for this request. */
+  readKey?: string;
+  /** Override the configured `X-Wired-Write-Key` for this request. */
+  writeKey?: string;
+}
+
+/** Options for listing stored Wired variable values. */
+export interface WiredListValuesOptions extends WiredKeyOptions {
+  /** Field to sort by. */
+  orderBy?: WiredVariableOrderBy;
+  /** Sort direction. */
+  orderDir?: WiredOrderDirection;
+  /** Page number to retrieve. */
+  page?: number;
+  /** Page size. */
+  size?: number;
+}
+
+/** Options for looking up a user's Wired variables profile by name or unique id. */
+export interface WiredUserProfileLookupOptions extends WiredKeyOptions {
+  /** The Habbo username to look up. */
+  name?: string;
+  /** The user's unique id (`hhxx-...`). */
+  uniqueId?: string;
 }

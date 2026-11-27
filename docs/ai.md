@@ -30,9 +30,10 @@ ESM only (`"type": "module"`). No CommonJS `require`. Always pass a `HabboHotel`
 
 ## Mental model
 
-- `HabboSDK` is a facade holding a shared `HttpClient` and three clients.
+- `HabboSDK` is a facade holding a shared `HttpClient` and four clients.
 - `sdk.habbo` → modern Habbo Web API.
 - `sdk.origins` → Habbo Origins API.
+- `sdk.wired` → room Wired Variables API (needs `wiredReadKey`/`wiredWriteKey`).
 - `sdk.gamedata` → gamedata files (XML / key=value), hashes, client URLs.
 - `GameDataHashedClient` → optional helper to load many gamedata files without a redirect per file.
 - Every method's **last argument** is an options object: `{ signal?, headers? }` (some add more).
@@ -78,6 +79,41 @@ ESM only (`"type": "module"`). No CommonJS `require`. Always pass a `HabboHotel`
 - `skillType` defaults to `SkillType.Fishing`.
 - Match/derby list opts: `{ offset?, limit?, startTime?, endTime? }` (times: `YYYY-MM-DD HH:mm:ss.SSS`).
 - Derby endpoints require an `api_key`: set `apiKey` in the SDK config, or pass `{ apiKey }` per call.
+
+### `sdk.wired` (WiredVariablesClient)
+
+Needs `X-Wired-Read-Key`/`X-Wired-Write-Key` — set `wiredReadKey`/`wiredWriteKey`
+in the SDK config, or pass `{ readKey?, writeKey? }` per call. Every `value` is
+a signed 64-bit integer encoded as a **decimal string** (never a JSON number).
+
+| Call | Endpoint | Returns |
+|------|----------|---------|
+| `listRoomVariables(roomId)` | `GET .../rooms/{roomId}/variables` | `WiredRoomVariables` |
+| `getVariableValue(roomId, scope, name, targetKind, entityId)` | `GET .../variables/{scope}/{name}/{targetKind}/{entityId}` | `WiredVariable` |
+| `setVariableValue(roomId, scope, name, targetKind, entityId, value)` | `PUT .../variables/{scope}/{name}/{targetKind}/{entityId}` | `WiredVariable` |
+| `updateVariableValue(roomId, scope, name, targetKind, entityId, value)` | `PATCH .../variables/{scope}/{name}/{targetKind}/{entityId}` | `WiredVariable` |
+| `deleteVariableValue(roomId, scope, name, targetKind, entityId)` | `DELETE .../variables/{scope}/{name}/{targetKind}/{entityId}` | `void` |
+| `listVariableValues(roomId, scope, name, targetKind, opts?)` | `GET .../variables/{scope}/{name}/{targetKind}` | `WiredPagedVariables` |
+| `countVariableValues(roomId, scope, name, targetKind)` | `GET .../variables/{scope}/{name}/{targetKind}/count` | `WiredCount` |
+| `bulkDeleteVariables(roomId, names)` | `POST .../variables/bulk-delete` | `void` |
+| `executeVariableBatch(roomId, scope, name, request)` | `POST .../variables/{scope}/{name}/batch` | `WiredBatchResults` ⚠️ needs both keys |
+| `getGlobalVariable(roomId, name)` | `GET .../variables/global/{name}` | `WiredVariable` |
+| `updateGlobalVariable(roomId, name, value)` | `PATCH .../variables/global/{name}` | `WiredVariable` |
+| `getUserVariablesProfileByName(roomId, opts)` | `GET .../variables_profile/user/users` | `WiredUserProfile` |
+| `getUserVariablesProfile(roomId, targetKind, entityId)` | `GET .../variables_profile/user/{targetKind}/{entityId}` | `WiredAnyUserProfile` |
+| `updateUserVariablesProfile(roomId, targetKind, entityId, patch)` | `PATCH .../variables_profile/user/{targetKind}/{entityId}` | `WiredAnyUserProfile` |
+| `deleteUserVariablesProfile(roomId, targetKind, entityId)` | `DELETE .../variables_profile/user/{targetKind}/{entityId}` | `void` |
+| `getFurniVariablesProfile(roomId, targetKind, entityId)` | `GET .../variables_profile/furni/{targetKind}/{entityId}` | `WiredAnyFurniProfile` |
+| `updateFurniVariablesProfile(roomId, targetKind, entityId, patch)` | `PATCH .../variables_profile/furni/{targetKind}/{entityId}` | `WiredAnyFurniProfile` |
+| `getGlobalVariablesProfile(roomId)` | `GET .../variables_profile/global` | `WiredGlobalProfile` |
+| `updateGlobalVariablesProfile(roomId, patch)` | `PATCH .../variables_profile/global` | `WiredGlobalProfile` |
+
+`scope` is `WiredScope` (`User`\|`Furni`); `targetKind` is `WiredTargetKind`
+(value ops), `WiredUserTargetKind` (user profile ops), or
+`WiredFurniTargetKind` (furni profile ops). Profile patches use
+`{ variables: { [name]: string | null } }` (`null` deletes); the global
+profile patch can't delete (`{ variables: { [name]: string } }`). No `PUT`/
+`DELETE` exists in the global namespace (single var or global profile).
 
 ### `sdk.gamedata` (GameDataClient)
 
@@ -150,7 +186,8 @@ try {
 `HabboForbiddenError` (403), `HabboNotFoundError` (404) and its subclasses
 `UserNotFoundError` / `GroupNotFoundError` / `RoomNotFoundError` /
 `BadgeNotFoundError` / `AchievementNotFoundError` / `MatchNotFoundError` /
-`DerbyNotFoundError` / `PlayerNotFoundError`, `HabboRateLimitError` (429,
+`DerbyNotFoundError` / `PlayerNotFoundError` / `WiredVariableNotFoundError` /
+`WiredVariablesProfileNotFoundError`, `HabboRateLimitError` (429,
 `.retryAfterSeconds`), `HabboServerError` (5xx). Separately: `HabboTimeoutError`
 (`.timeoutMs`, `.url`). Common fields: `status`, `statusText`, `url`, `body`, `code`.
 
@@ -164,9 +201,10 @@ try {
 6. **Gamedata returns raw strings by default** — use the `getParsed*` / `*Map` variants for objects.
 7. **Two ways to get gamedata hashes**: `GameDataClient` lets the server resolve the hash via a 307 (automatic, one redirect per file); `GameDataHashedClient` fetches `/gamedata/hashes` once and goes direct (better for many files). Caching the hashes is the caller's responsibility — the SDK never caches.
 8. **`ifNoneMatch`** on `getUserByName`/`getUserById`: a `304` resolves to `undefined` (not an error).
+9. **Wired Variables needs its own keys** — `wiredReadKey`/`wiredWriteKey`, separate from `apiKey`. Every `value` is a decimal string, never a number.
 
 ## Full human docs
 
 [Configuration](configuration.md) · [Habbo API](habbo-api.md) ·
-[Origins API](origins-api.md) · [Gamedata](gamedata.md) ·
-[Gamedata Hashes](gamedata-hashes.md) · [Errors](errors.md)
+[Origins API](origins-api.md) · [Wired Variables](wired-variables.md) ·
+[Gamedata](gamedata.md) · [Gamedata Hashes](gamedata-hashes.md) · [Errors](errors.md)

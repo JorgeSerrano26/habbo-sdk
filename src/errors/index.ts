@@ -15,7 +15,9 @@
  *      │   ├─ AchievementNotFoundError
  *      │   ├─ MatchNotFoundError
  *      │   ├─ DerbyNotFoundError
- *      │   └─ PlayerNotFoundError
+ *      │   ├─ PlayerNotFoundError
+ *      │   ├─ WiredVariableNotFoundError
+ *      │   └─ WiredVariablesProfileNotFoundError
  *      ├─ HabboRateLimitError      (429)
  *      └─ HabboServerError         (>= 500)
  *  └─ HabboTimeoutError            (request timed out)
@@ -58,6 +60,8 @@ export {
   MatchNotFoundError,
   DerbyNotFoundError,
   PlayerNotFoundError,
+  WiredVariableNotFoundError,
+  WiredVariablesProfileNotFoundError,
 } from './not-found.js';
 export { HabboTimeoutError } from './timeout.js';
 export { createHabboApiError } from './factory.js';

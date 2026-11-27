@@ -12,4 +12,6 @@ export enum HabboResource {
   Match = 'match',
   Derby = 'derby',
   Player = 'player',
+  WiredVariable = 'wired-variable',
+  WiredVariablesProfile = 'wired-variables-profile',
 }

@@ -10,3 +10,4 @@ export type * from './options.js';
 export type * from './habbo.js';
 export type * from './origins.js';
 export type * from './gamedata.js';
+export type * from './wired-variables.js';

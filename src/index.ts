@@ -14,6 +14,7 @@ export { HabboClient } from './clients/habbo.js';
 export { HabboOriginsClient } from './clients/origins.js';
 export { GameDataClient } from './clients/gamedata.js';
 export { GameDataHashedClient } from './clients/gamedata-hashes.js';
+export { WiredVariablesClient } from './clients/wired-variables.js';
 
 // HTTP layer (useful for custom clients / advanced usage)
 export { HttpClient, buildBaseUrl } from './http.js';
@@ -34,6 +35,8 @@ export {
   MatchNotFoundError,
   DerbyNotFoundError,
   PlayerNotFoundError,
+  WiredVariableNotFoundError,
+  WiredVariablesProfileNotFoundError,
   HabboRateLimitError,
   HabboServerError,
   HabboTimeoutError,
@@ -51,6 +54,12 @@ export {
   FigurePartType,
   HttpMethod,
   HabboResource,
+  WiredScope,
+  WiredTargetKind,
+  WiredUserTargetKind,
+  WiredFurniTargetKind,
+  WiredVariableOrderBy,
+  WiredOrderDirection,
 } from './enums/index.js';
 
 // Types

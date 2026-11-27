@@ -51,6 +51,16 @@ describe('HttpClient — constructor', () => {
     expect(client.apiKey).toBe('my-key');
   });
 
+  it('stores the wiredReadKey and wiredWriteKey', () => {
+    const client = new HttpClient({
+      fetch: vi.fn(),
+      wiredReadKey: 'read-key',
+      wiredWriteKey: 'write-key',
+    });
+    expect(client.wiredReadKey).toBe('read-key');
+    expect(client.wiredWriteKey).toBe('write-key');
+  });
+
   it('accepts a custom fetch implementation', async () => {
     const mock = vi.fn().mockResolvedValue(makeResponse(200, { ok: true }));
     const client = new HttpClient({ fetch: mock });

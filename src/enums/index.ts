@@ -10,3 +10,11 @@ export { GameDataType, GameDataHashName } from './gamedata.js';
 export { FigureGender, FigurePartType } from './figure.js';
 export { HttpMethod } from './http.js';
 export { HabboResource } from './resource.js';
+export {
+  WiredScope,
+  WiredTargetKind,
+  WiredUserTargetKind,
+  WiredFurniTargetKind,
+  WiredVariableOrderBy,
+  WiredOrderDirection,
+} from './wired-variables.js';

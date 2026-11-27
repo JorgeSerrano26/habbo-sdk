@@ -18,6 +18,8 @@ import {
   PlayerNotFoundError,
   RoomNotFoundError,
   UserNotFoundError,
+  WiredVariableNotFoundError,
+  WiredVariablesProfileNotFoundError,
 } from '../errors/index.js';
 
 const BASE = { status: 400, statusText: 'Bad Request', url: 'https://x.test/', body: null };
@@ -149,6 +151,8 @@ describe('createHabboApiError', () => {
       [HabboResource.Match, MatchNotFoundError],
       [HabboResource.Derby, DerbyNotFoundError],
       [HabboResource.Player, PlayerNotFoundError],
+      [HabboResource.WiredVariable, WiredVariableNotFoundError],
+      [HabboResource.WiredVariablesProfile, WiredVariablesProfileNotFoundError],
     ] as const)(
       'returns %s → %s',
       (resource, ExpectedClass) => {

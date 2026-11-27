@@ -57,6 +57,8 @@ const DEFAULT_RETRY: Required<RetryConfig> = {
 export class HttpClient {
   public readonly baseUrl: string;
   public readonly apiKey?: string;
+  public readonly wiredReadKey?: string;
+  public readonly wiredWriteKey?: string;
 
   private readonly fetchImpl: FetchLike;
   private readonly defaultHeaders: Record<string, string>;
@@ -67,6 +69,8 @@ export class HttpClient {
     const hotel = config.hotel ?? HabboHotel.COM;
     this.baseUrl = (config.baseUrl ?? buildBaseUrl(hotel)).replace(/\/+$/, '');
     this.apiKey = config.apiKey;
+    this.wiredReadKey = config.wiredReadKey;
+    this.wiredWriteKey = config.wiredWriteKey;
     this.timeoutMs = config.timeoutMs ?? DEFAULT_TIMEOUT_MS;
     this.retry = { ...DEFAULT_RETRY, ...config.retry };
 

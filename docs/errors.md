@@ -20,7 +20,9 @@ Error
  │   │   ├─ AchievementNotFoundError
  │   │   ├─ MatchNotFoundError
  │   │   ├─ DerbyNotFoundError
- │   │   └─ PlayerNotFoundError
+ │   │   ├─ PlayerNotFoundError
+ │   │   ├─ WiredVariableNotFoundError
+ │   │   └─ WiredVariablesProfileNotFoundError
  │   ├─ HabboRateLimitError        — 429 (exposes retryAfterSeconds)
  │   └─ HabboServerError           — 5xx
  └─ HabboTimeoutError              — per-attempt timeout (exposes timeoutMs, url)
@@ -61,6 +63,8 @@ resource up:
 | `MatchNotFoundError` | `getMatch` |
 | `DerbyNotFoundError` | `getDerby` |
 | `PlayerNotFoundError` | `getHabboIdByPlayerId`, `getPlayerSkill`, … |
+| `WiredVariableNotFoundError` | `getVariableValue`, `setVariableValue`, `getGlobalVariable`, `executeVariableBatch`, … |
+| `WiredVariablesProfileNotFoundError` | `getUserVariablesProfile`, `getFurniVariablesProfile`, … |
 
 ## Handling
 

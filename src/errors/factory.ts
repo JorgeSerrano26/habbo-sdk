@@ -23,6 +23,8 @@ import {
   PlayerNotFoundError,
   RoomNotFoundError,
   UserNotFoundError,
+  WiredVariableNotFoundError,
+  WiredVariablesProfileNotFoundError,
 } from './not-found.js';
 
 /** Maps a resource type to its specific not-found error constructor. */
@@ -38,6 +40,8 @@ const NOT_FOUND_BY_RESOURCE: Record<
   [HabboResource.Match]: MatchNotFoundError,
   [HabboResource.Derby]: DerbyNotFoundError,
   [HabboResource.Player]: PlayerNotFoundError,
+  [HabboResource.WiredVariable]: WiredVariableNotFoundError,
+  [HabboResource.WiredVariablesProfile]: WiredVariablesProfileNotFoundError,
 };
 
 /** Extracts a machine-readable error code from a parsed response body. */

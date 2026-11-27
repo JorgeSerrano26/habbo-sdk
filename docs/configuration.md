@@ -16,6 +16,10 @@ const sdk = new HabboSDK({
   // API key for Habbo Origins fishing-derby endpoints.
   apiKey: 'my-api-key',
 
+  // Default read/write keys for the Wired Variables API (sdk.wired).
+  wiredReadKey: 'my-wired-read-key',
+  wiredWriteKey: 'my-wired-write-key',
+
   // Custom fetch implementation (defaults to globalThis.fetch).
   fetch: customFetch,
 
@@ -53,6 +57,8 @@ const gamedata = new GameDataClient({ hotel: HabboHotel.DE });
 | `hotel` | `HabboHotel \| string` | `HabboHotel.COM` | Hotel domain suffix. |
 | `baseUrl` | `string` | derived from `hotel` | Full base URL override. |
 | `apiKey` | `string` | — | Default API key for Origins derby endpoints. |
+| `wiredReadKey` | `string` | — | Default `X-Wired-Read-Key` for the Wired Variables API. |
+| `wiredWriteKey` | `string` | — | Default `X-Wired-Write-Key` for the Wired Variables API. |
 | `fetch` | `typeof fetch` | `globalThis.fetch` | Custom fetch implementation. |
 | `headers` | `Record<string, string>` | — | Headers merged into every request. |
 | `timeoutMs` | `number` | `30000` | Per-attempt timeout. |

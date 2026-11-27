@@ -48,3 +48,9 @@ export class DerbyNotFoundError extends HabboNotFoundError {}
 
 /** An Origins player was not found. */
 export class PlayerNotFoundError extends HabboNotFoundError {}
+
+/** A Wired variable (definition or stored value) was not found. */
+export class WiredVariableNotFoundError extends HabboNotFoundError {}
+
+/** A Wired variables profile (or its target entity) was not found. */
+export class WiredVariablesProfileNotFoundError extends HabboNotFoundError {}

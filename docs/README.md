@@ -8,6 +8,7 @@ and the exact Habbo endpoint it calls.
 | [Configuration](configuration.md) | `HabboClientConfig`, hotels, retries, timeouts, headers, cancellation. |
 | [Habbo API](habbo-api.md) | `HabboClient` (`sdk.habbo`) — users, profiles, groups, rooms, badges, achievements, marketplace. |
 | [Origins API](origins-api.md) | `HabboOriginsClient` (`sdk.origins`) — player lookup, matches, fishing derby, skills. |
+| [Wired Variables](wired-variables.md) | `WiredVariablesClient` (`sdk.wired`) — room Wired variables, batches, and variables profiles. |
 | [Gamedata](gamedata.md) | `GameDataClient` (`sdk.gamedata`) — gamedata files, hashes, client URLs, XML parsers. |
 | [Gamedata Hashes](gamedata-hashes.md) | `GameDataHashedClient` — efficient multi-asset loading from CDN. |
 | [Errors](errors.md) | The full `HabboApiError` hierarchy and handling patterns. |
@@ -30,3 +31,10 @@ and the exact Habbo endpoint it calls.
 
   Some methods extend this with extra fields (`ifNoneMatch`, `apiKey`, pagination…) — noted per method.
 - **Errors** — non-2xx responses reject with a typed [`HabboApiError`](errors.md) subclass; timeouts reject with `HabboTimeoutError`.
+
+## Sources
+
+Where the endpoints wrapped by this SDK are documented upstream:
+
+- [Habbo Web API docs](https://www.habbo.com/api/public/api-docs/#/) — official Swagger/OpenAPI reference for `/api/public/*` (users, groups, rooms, achievements, badges, marketplace, Origins, and the Wired Variables API).
+- [Wired Variables Explorer](https://wired.habbo.com/variables-explorer/) — interactive explorer for the room Wired Variables & Variables Profile endpoints (not yet covered by this SDK — see `AGENTS.md` for how to add new endpoints).

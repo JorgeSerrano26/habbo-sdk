@@ -7,6 +7,7 @@ import { HttpClient } from './http.js';
 import { HabboClient } from './clients/habbo.js';
 import { HabboOriginsClient } from './clients/origins.js';
 import { GameDataClient } from './clients/gamedata.js';
+import { WiredVariablesClient } from './clients/wired-variables.js';
 import type { HabboClientConfig } from './types/index.js';
 
 /**
@@ -21,6 +22,7 @@ import type { HabboClientConfig } from './types/index.js';
  * const user = await sdk.habbo.getUserByName('Sulake');
  * const skill = await sdk.origins.getPlayerSkill(user.uniqueId);
  * const figureXml = await sdk.gamedata.getFigureData();
+ * const score = await sdk.wired.getVariableValue(roomId, WiredScope.User, 'score', WiredTargetKind.Users, userId);
  * ```
  *
  * The same config (hotel/domain) flows to every client, so switching hotels is
@@ -35,6 +37,8 @@ export class HabboSDK {
   public readonly origins: HabboOriginsClient;
   /** Gamedata files client (figure/product/furni data, external variables). */
   public readonly gamedata: GameDataClient;
+  /** Room Wired Variables API client. */
+  public readonly wired: WiredVariablesClient;
 
   constructor(config: HabboClientConfig = {}) {
     this.http = new HttpClient(config);
@@ -42,6 +46,7 @@ export class HabboSDK {
     this.habbo = new HabboClient(this.http);
     this.origins = new HabboOriginsClient(this.http);
     this.gamedata = new GameDataClient(this.http);
+    this.wired = new WiredVariablesClient(this.http);
   }
 
   /** The resolved base URL the SDK targets. */
